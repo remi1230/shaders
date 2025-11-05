@@ -1,4 +1,8 @@
+#version 300 es
+
 precision highp float;
+
+out vec4 fragColor;
 
 uniform vec2 u_resolution;
 uniform float u_time;
@@ -217,7 +221,7 @@ void main() {
     // Vignette pour l'esthétique
     col *= 1.0 - 0.3 * length(uv);
     
-    gl_FragColor = vec4(col, 1.0);
+    fragColor = vec4(col, 1.0);
 }
 
 // Version alternative : Fractale récursive avec vos fonctions
