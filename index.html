@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shader avec contrôles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🎨 Shader WebGL avec contrôles avancés</h1>
+    
+    <canvas id="glCanvas"></canvas>
+    
+    <div class="controls">
+        <button onclick="shaderAnimation.togglePause()">⏯️ Pause/Lecture</button>
+        <button onclick="shaderAnimation.stop(); shaderAnimation.start()">🔄 Reset</button>
+        <button onclick="shaderAnimation.slower()">🐌 Ralentir</button>
+        <button onclick="shaderAnimation.faster()">⚡ Accélérer</button>
+        <button onclick="shaderAnimation.setSpeed(1.0)">1× Normal</button>
+    </div>
+    
+    <div id="status" class="info"></div>
+    
+    <!-- <div class="info">
+        <strong>Raccourcis clavier :</strong><br>
+        Espace = Pause/Lecture | R = Reset | F2 = Plein écran<br>
+        ↑/↓ = Vitesse | 1 = Normal | 0 = Très lent
+    </div> -->
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

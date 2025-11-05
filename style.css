@@ -1,0 +1,157 @@
+/* style.css - Mode normal et plein écran */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #1a1a1a;
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Canvas en mode normal : carré de 600x600px */
+#glCanvas {
+    width: 1280px;
+    height: 720px;
+    border: 2px solid #444;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    cursor: pointer;
+    display: block;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.controls button {
+    padding: 10px 15px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.controls button:hover {
+    background: #444;
+    border-color: #777;
+}
+
+.controls button:active {
+    transform: scale(0.95);
+}
+
+.info {
+    max-width: 600px;
+    text-align: center;
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+/* Overlay pour le statut */
+#status {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+/* ===== STYLES PLEIN ÉCRAN ===== */
+
+/* Canvas en plein écran : occupe tout l'écran */
+#glCanvas:fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    border: none;
+    border-radius: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+#glCanvas:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    border: none;
+    border-radius: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+#glCanvas:-moz-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    border: none;
+    border-radius: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+#glCanvas:-ms-fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    border: none;
+    border-radius: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+/* Le statut reste visible en plein écran */
+#glCanvas:fullscreen ~ #status,
+#glCanvas:-webkit-full-screen ~ #status,
+#glCanvas:-moz-full-screen ~ #status {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+}
+
+/* Masquer les autres éléments en plein écran */
+body:has(#glCanvas:fullscreen) > h1,
+body:has(#glCanvas:fullscreen) > .controls,
+body:has(#glCanvas:fullscreen) > .info:not(#status) {
+    display: none;
+}
+
+/* Pour Safari */
+body:has(#glCanvas:-webkit-full-screen) > h1,
+body:has(#glCanvas:-webkit-full-screen) > .controls,
+body:has(#glCanvas:-webkit-full-screen) > .info:not(#status) {
+    display: none;
+}
+
+/* Empêcher le défilement en plein écran */
+:fullscreen {
+    overflow: hidden;
+}
+
+:-webkit-full-screen {
+    overflow: hidden;
+}
+
+:-moz-full-screen {
+    overflow: hidden;
+}
+
+:-ms-fullscreen {
+    overflow: hidden;
+}
