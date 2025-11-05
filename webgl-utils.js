@@ -5,12 +5,12 @@
  * Initialise le contexte WebGL
  */
 export function initWebGL(canvas) {
-    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-    
+    const gl = canvas.getContext('webgl2');
+
     if (!gl) {
-        throw new Error('WebGL n\'est pas supporté par votre navigateur');
+        throw new Error('WebGL 2.0 n\'est pas supporté par votre navigateur');
     }
-    
+
     return gl;
 }
 

@@ -1,3 +1,80 @@
+#version 300 es
+
+precision highp float;
+
+out vec4 fragColor;
+
+uniform vec2 iResolution;
+uniform vec2 iMouse;
+uniform float iTime;
+
+#define FRAG_SETUP \
+    float PI  = 3.14159265359; \
+    vec2 pos  = gl_FragCoord.xy; \
+    vec2 mpos = iMouse.xy; \
+    vec2 m   = (mpos * 2.0 - iResolution) / iResolution.y; \
+    float dm = length(m); \
+    float mx = m.x; \
+    float my = 1.0 - m.y; \
+    vec2 uv  = (pos * 2.0 - iResolution) / iResolution.y; \
+    vec2 uvn = normalize(uv); \
+    float d  = length(uv); \
+    float ds = d*9./16.; \
+    float w  = iResolution.x; \
+    float h  = iResolution.y; \
+    vec2  c  = vec2 (w/2.0, h/2.0); \
+    vec2  o  = vec2(0.0, 0.0); \
+    float t  = iTime; \
+    float T  = 2.0*abs(mod(t * 0.5, 2.0) - 1.0)-1.0; \
+    float x  = uv.x; \
+    float y  = uv.y; \
+    float xp = pos.x / iResolution.x; \
+    float yp = pos.y / iResolution.y; \
+    float xn = -xp; \
+    float yn = -yp; \
+    float xpos = pos.x; \
+    float ypos = pos.y; \
+    vec2 uvpos = vec2(pos.x - c.x, pos.y - c.y); \
+    float dpos = length(uvpos); \
+    float invd        = 1.0-d; \
+    float invds       = 1.0-ds; \
+    float angle       = atan(uv.y, uv.x); \
+    float pixelID     = pos.y * iResolution.x + pos.x; \
+    float totalPixels = iResolution.x * iResolution.y; \
+    float pxid        = pixelID / totalPixels;
+
+float hash21(vec2 p) {
+    p = fract(p * vec2(234.34, 435.345));
+    p += dot(p, p + 34.23);
+    return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm(vec2 p) {
+    float value = 0.0;
+    float amplitude = 0.5;
+    float frequency = 1.0;
+
+    for(int i = 0; i < 5; i++) {
+        value += amplitude * noise(p * frequency);
+        frequency *= 2.0;
+        amplitude *= 0.5;
+    }
+    return value;
+}
+
 //Tunel du nuages
 void main() {
     FRAG_SETUP
@@ -7,7 +84,7 @@ void main() {
     col.xy = col.xz*1.3;
     
 
-    gl_FragColor = (vec4(col, 1.0));
+    fragColor = (vec4(col, 1.0));
 }
 
 
@@ -60,5 +137,5 @@ void main() {
         col += hollowCircle(uv, vec2(0.5*cos(2.0*t*i), 0.5*sin(2.0*t-i)), 0.2*i, 0.02, 0.05, 0.01);
     }
 
-    gl_FragColor = vec4(col, 1.0);
+    fragColor = vec4(col, 1.0);
 }

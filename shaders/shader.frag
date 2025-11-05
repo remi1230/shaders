@@ -1,4 +1,8 @@
+#version 300 es
+
 precision highp float;
+
+out vec4 fragColor;
 
 uniform vec2 iResolution;
 uniform vec2 iMouse;
@@ -718,5 +722,5 @@ void main() {
         }
     }
 
-    gl_FragColor = vec4(col, 1.0);
+    fragColor = vec4(col, 1.0);
 }
